@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - songs, podcasts and many more</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="utilities.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="header-left">
+            <img class="header-logo invert" src="img/logo.svg" alt="Spotify logo">
+        </div>
+
+        <div class="header-center">
+            <button id="homeButton" class="home-chip" type="button" aria-label="Home">
+                <img class="invert" src="img/home.svg" alt="">
+            </button>
+            <label class="search-box" for="searchInput">
+                <img class="invert" src="img/search.svg" alt="">
+                <input id="searchInput" type="search" placeholder="Search playlists or songs">
+            </label>
+        </div>
+
+        <div class="header-right btn">
+            <button id="loginButton" class="button" type="button">Login</button>
+            <button id="signupButton" class="button" type="button">Signup</button>
+        </div>
+    </header>
+
+    <div class="app-body">
+        <div class="left column" id="leftColumn">
+            <div class="listeningmusic bg-grey p-1 m-1 rounded">
+                <div class="heading">
+                    <img class="invert" style="width: 38px;" src="img/library.svg" alt="">
+                    <h1 class="albumheading" style="font-size: 15px; color:#25d366;">Your Library</h1>
+                </div>
+
+                <div class="songList">
+                    <ul></ul>
+                </div>
+
+                <div class="footer">
+                    <div style="font-size: 11px; color: #25d366;">Project by Pankaj</div>
+                    <div><a href="https://www.spotify.com/in-en/legal/"><span>Legal</span></a></div>
+                    <div><a href="https://www.spotify.com/in-en/safetyandprivacy/"><span>Privacy</span></a></div>
+                    <div><a href="https://www.spotify.com/in-en/legal/privacy-policy/"><span>Privacy Policy</span></a></div>
+                    <div><a href="https://www.spotify.com/in-en/legal/cookies-policy/"><span>Cookies</span></a></div>
+                    <div><a href="https://www.spotify.com/in-en/legal/privacy-policy/#s3"><span>About Ads</span></a></div>
+                    <div><a href="https://www.spotify.com/in-en/accessibility/"><span>Accessibility</span></a></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="resizer" id="resizerLeft" data-side="left" role="separator" aria-orientation="vertical" aria-label="Resize left column"></div>
+
+        <main class="right column bg-grey rounded" id="centerColumn">
+            <section class="spotifyPlaylists" aria-labelledby="playlistHeading">
+                <h1 id="playlistHeading">Playlists</h1>
+                <div class="cardContainer"></div>
+            </section>
+        </main>
+
+        <div class="resizer" id="resizerRight" data-side="right" role="separator" aria-orientation="vertical" aria-label="Resize right column"></div>
+
+        <aside class="middle column" id="rightColumn">
+            <div class="home flex bg-grey m-1 p-1 rounded">
+                <div class="logo">
+                    <img style="width:30px;" class="invert" src="img/listeningmusic.svg" alt="">
+                    <h1 class="albumheadingview" style="font-size: 19px;">Now Playing</h1>
+                </div>
+            </div>
+
+            <div class="library bg-grey p-1 m-1 rounded">
+                <div class="songListonly">
+                    <ul></ul>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="playbar">
+        <div class="playbar-left">
+            <img class="now-cover" id="nowCover" src="img/music.svg" alt="">
+            <div class="songinfo">Hey, listen your favourite music here.</div>
+        </div>
+
+        <div class="playbar-center">
+            <div class="songbtn">
+                <img id="previous" class="invert" src="img/playprevious.svg" alt="Previous song">
+                            <img id="playpause" class="play-main" src="img/play.svg" alt="Play or pause">
+                <img id="next" class="invert" src="img/playnext.svg" alt="Next song">
+            </div>
+
+            <div class="playback-bar">
+                <span class="current-time" id="currentTime">0:00</span>
+                <div class="seekbar">
+                    <div class="progress"></div>
+                    <div class="circle"></div>
+                </div>
+                <span class="duration-time" id="durationTime">0:00</span>
+            </div>
+        </div>
+
+        <div class="playbar-right">
+            <div class="volume">
+                <img class="invert" src="img/volume.svg" alt="Mute or unmute">
+                <div class="range">
+                    <input type="range" class="accent" min="0" max="100" value="50" aria-label="Volume">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

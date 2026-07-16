@@ -1,0 +1,9 @@
+{
+    "name": "spotify-clone",
+    "version": "1.0.0",
+    "private": true,
+    "description": "A static Spotify-style local music player.",
+    "scripts": {
+        "dev": "npx live-server --port=5501"
+    }
+}
