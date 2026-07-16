@@ -539,11 +539,24 @@ function setupColumnResizers() {
         return;
     }
 
+    const desktopQuery = window.matchMedia("(min-width: 1101px)");
     const minLeft = 180;
     const minCenter = 280;
     const minRight = 180;
 
+    function clearColumnSizes() {
+        [dom.leftColumn, dom.centerColumn, dom.rightColumn].forEach(column => {
+            if (column) {
+                column.style.flex = "";
+            }
+        });
+    }
+
     function startResize(side, event) {
+        if (!desktopQuery.matches) {
+            return;
+        }
+
         event.preventDefault();
         const startX = event.clientX;
         const startLeft = dom.leftColumn.getBoundingClientRect().width;
@@ -589,8 +602,19 @@ function setupColumnResizers() {
         document.addEventListener("mouseup", onUp);
     }
 
+    function handleBreakpointChange(event) {
+        if (!event.matches) {
+            clearColumnSizes();
+            document.body.classList.remove("is-resizing");
+        }
+    }
+
     dom.resizerLeft.addEventListener("mousedown", event => startResize("left", event));
     dom.resizerRight.addEventListener("mousedown", event => startResize("right", event));
+    desktopQuery.addEventListener("change", handleBreakpointChange);
+    if (!desktopQuery.matches) {
+        clearColumnSizes();
+    }
 }
 
 function setupControls() {
